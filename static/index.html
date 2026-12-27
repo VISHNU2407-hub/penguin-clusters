@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penguins Cluster Predictor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Penguins Cluster Predictor</h1>
+      <p class="subtitle">
+        Assigns a penguin to <strong>Cluster 0 = mostly Adelie</strong>, <strong>1 = Gentoo</strong>, or <strong>2 = mostly Chinstrap</strong>.
+      </p>
+    </header>
+
+    <form id="predict-form" class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="bill_length_mm">bill_length_mm</label>
+          <input id="bill_length_mm" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="bill_depth_mm">bill_depth_mm</label>
+          <input id="bill_depth_mm" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="flipper_length_mm">flipper_length_mm</label>
+          <input id="flipper_length_mm" type="number" step="any" required />
+        </div>
+        <div class="field">
+          <label for="body_mass_g">body_mass_g</label>
+          <input id="body_mass_g" type="number" step="any" required />
+        </div>
+      </div>
+      <div class="actions">
+        <button type="submit">Predict Cluster</button>
+        <button type="button" id="sample-btn" class="secondary">Fill Sample Values (Gentoo)</button>
+      </div>
+    </form>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <h2>Predicted Cluster</h2>
+      <div id="pred-value" class="big-value">—</div>
+    </section>
+
+    <section id="error" class="card error hidden" role="alert"></section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
